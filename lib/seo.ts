@@ -25,17 +25,30 @@ const SHORT_SUFFIX = " | Dallas Detox";
  * the brand already on the end are normalised the same way, so an explicit SEO
  * title written as "… | Dallas Detox Center" comes out exactly as written.
  */
-function titleFor(raw: string): { text: string; absolute: boolean } {
+function titleFor(raw: string, max = MAX_TITLE): { text: string; absolute: boolean } {
   const bare = raw.trim().replace(BRAND_SUFFIX_RE, "").trim() || BRAND;
   if (bare === BRAND) return { text: BRAND, absolute: true };
   // The brand somewhere other than the end ("Dallas Detox Center: A Guiding
   // Light…") is already branded; appending it again would name it twice.
   if (bare.toLowerCase().includes(BRAND.toLowerCase())) return { text: bare, absolute: true };
-  if (bare.length + SUFFIX.length <= MAX_TITLE) return { text: bare, absolute: false };
+  if (bare.length + SUFFIX.length <= max) return { text: bare, absolute: false };
   // A shorter brand keeps the <title> distinct from the page's <h1> when the
   // full suffix would overflow.
-  if (bare.length + SHORT_SUFFIX.length <= MAX_TITLE) return { text: bare + SHORT_SUFFIX, absolute: true };
+  if (bare.length + SHORT_SUFFIX.length <= max) return { text: bare + SHORT_SUFFIX, absolute: true };
   return { text: bare, absolute: true };
+}
+
+/** Longest blog-post <title> we aim for (ClickUp 1dfjb8tm5yn). */
+const BLOG_TITLE_MAX = 60;
+
+/**
+ * Finished <title> text for a blog post (also og:title / twitter:title): the
+ * same rules as titleFor() but capped at 60, so the full brand, then " | Dallas
+ * Detox", then none. Never truncated. Use as an absolute title.
+ */
+export function blogPostTitle(raw: string): string {
+  const { text, absolute } = titleFor(raw, BLOG_TITLE_MAX);
+  return absolute ? text : text + SUFFIX;
 }
 
 /** `title` metadata for any page: suffixed when it fits, bare otherwise. */
@@ -58,8 +71,12 @@ export const NOINDEX_PATHS = new Set([
 
 /** Build Next.js metadata from the migrated Yoast SEO fields (verbatim). */
 export function metaFor(entry: PageContent | PostContent): Metadata {
+  // Posts use the 60-char blog rule (ClickUp 1dfjb8tm5yn) and carry the same
+  // finished string into og:title; pages keep the 70-char rule unchanged.
+  const isPost = entry.template === "post";
+  const postTitle = isPost ? blogPostTitle(entry.metaTitle || entry.title) : null;
   const { text: plainTitle } = titleFor(entry.metaTitle || entry.title);
-  const title = fitTitle(entry.metaTitle || entry.title);
+  const title = postTitle ? { absolute: postTitle } : fitTitle(entry.metaTitle || entry.title);
   const description = entry.metaDescription || undefined;
   const url = entry.path;
   const image = entry.ogImage || entry.featured?.src || undefined;
@@ -70,7 +87,7 @@ export function metaFor(entry: PageContent | PostContent): Metadata {
     alternates: { canonical: url },
     robots: noindex ? { index: false, follow: true } : undefined,
     openGraph: {
-      title: plainTitle,
+      title: postTitle ?? plainTitle,
       description,
       url,
       type: entry.template === "post" ? "article" : "website",

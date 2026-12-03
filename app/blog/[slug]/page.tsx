@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, CalendarDays, ShieldCheck } from "lucide-react";
 import { site } from "@/lib/site";
 import { finaliseBodyHtml, getClarionPost, getClarionPosts } from "@/lib/clarion";
-import { fitTitle } from "@/lib/seo";
+import { blogPostTitle } from "@/lib/seo";
 import { Container } from "@/components/ui/Container";
 import { clarionCover } from "@/lib/media";
 import { CtaBand } from "@/components/sections/CtaBand";
@@ -34,12 +34,13 @@ export async function generateMetadata({
   const post = await getClarionPost(slug);
   if (!post) return {};
   return {
-    // Brand suffix only when the whole title still fits in 70 characters.
-    title: fitTitle(post.seoTitle ?? post.title),
+    // Clarion meta_title when set, else the H1; brand only within 60
+    // characters (ClickUp 1dfjb8tm5yn). Same string for og:title.
+    title: { absolute: blogPostTitle(post.seoTitle ?? post.title) },
     description: post.seoDescription ?? undefined,
     alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
-      title: post.seoTitle ?? post.title,
+      title: blogPostTitle(post.seoTitle ?? post.title),
       description: post.seoDescription ?? undefined,
       url: `/blog/${post.slug}`,
       type: "article",
