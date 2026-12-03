@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { site } from "@/lib/site";
 import { LegalTemplate } from "@/components/content/LegalTemplate";
 import { JsonLd, breadcrumbSchema } from "@/lib/schema";
+import { DISCLAIMER_HEADING, DISCLAIMER_PARAGRAPHS } from "@/components/CorrespondenceDisclaimer";
 
 /**
  * Terms of Service (includes the Website Disclaimer).
@@ -76,6 +77,13 @@ export default function TermsOfServicePage() {
         <p>THE {NAME_CAPS} ENTITIES’ MAXIMUM AGGREGATE LIABILITY TO YOU FOR LOSSES OR DAMAGES THAT YOU SUFFER IN CONNECTION WITH THIS WEBSITE OR THESE TERMS IS LIMITED TO THE GREATER OF (i) THE AMOUNT PAID, IF ANY, BY YOU TO THE {NAME_CAPS} ENTITIES IN CONNECTION WITH THIS WEBSITE IN THE 12 MONTHS PRIOR TO THE ACTION GIVING RISE TO LIABILITY, OR (ii) $100.</p>
         <p>THE {NAME_CAPS} ENTITIES DISCLAIM LIABILITY FOR ANY (i) INDIRECT, SPECIAL, INCIDENTAL, PUNITIVE, EXEMPLARY, RELIANCE, OR CONSEQUENTIAL DAMAGES, (ii) LOSS OF PROFITS, (iii) BUSINESS INTERRUPTION, (iv) REPUTATIONAL HARM, OR (v) LOSS OF INFORMATION OR DATA, ARISING FROM YOUR USE OF THIS WEBSITE.</p>
         <p>THESE TERMS GOVERN YOUR USE OF THIS WEBSITE ONLY. THEY DO NOT LIMIT ANY RIGHTS OR REMEDIES YOU HAVE IN CONNECTION WITH TREATMENT OR OTHER SERVICES YOU RECEIVE FROM {NAME_CAPS}, WHICH ARE GOVERNED BY APPLICABLE LAW AND ANY AGREEMENTS YOU ENTER INTO AT ADMISSION.</p>
+
+        {/* Correspondence disclaimer: copy lives in components/CorrespondenceDisclaimer.tsx.
+            The footer links here; h2[id] gets scroll-margin-top in globals.css. */}
+        <h2 id="electronic-communications-disclaimer">{DISCLAIMER_HEADING}</h2>
+        {DISCLAIMER_PARAGRAPHS.map((p) => (
+          <p key={p.slice(0, 24)}>{p}</p>
+        ))}
 
         <h2>Governing Law and Venue</h2>
         <p>The laws of the State of Texas will govern these terms, as well as any claim, cause of action or dispute that might arise between you and {site.name} relating to this website (a “Claim”), without regard to conflict of law provisions. FOR ANY CLAIM BROUGHT BY EITHER PARTY, YOU AGREE TO SUBMIT AND CONSENT TO THE PERSONAL AND EXCLUSIVE JURISDICTION IN, AND THE EXCLUSIVE VENUE OF, THE STATE AND FEDERAL COURTS LOCATED WITHIN THE STATE OF TEXAS.</p>
