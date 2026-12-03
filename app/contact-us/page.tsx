@@ -63,8 +63,6 @@ export default function ContactPage() {
             })}
           </div>
 
-          <CorrespondenceDisclaimer variant="full" className="mt-10" />
-
           <div className="mt-14 grid gap-12 lg:grid-cols-2">
             <div>
               <p className="eyebrow text-brand-600">Get in Touch with Us</p>
@@ -84,6 +82,8 @@ export default function ContactPage() {
               <LeadForm intent="contact" />
             </div>
           </div>
+
+          <CorrespondenceDisclaimer variant="full" className="mt-14" />
         </Container>
       </section>
     </>
