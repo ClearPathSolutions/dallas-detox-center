@@ -7,6 +7,7 @@ import { Container } from "@/components/ui/Container";
 import { LeadForm } from "@/components/LeadForm";
 import { JsonLd, breadcrumbSchema, organisationSchema } from "@/lib/schema";
 import { LocationMap } from "@/components/sections/LocationMap";
+import { CorrespondenceDisclaimer } from "@/components/CorrespondenceDisclaimer";
 
 export function generateMetadata(): Metadata {
   const page = getPageByPath("/contact-us");
@@ -61,6 +62,8 @@ export default function ContactPage() {
               );
             })}
           </div>
+
+          <CorrespondenceDisclaimer variant="full" className="mt-10" />
 
           <div className="mt-14 grid gap-12 lg:grid-cols-2">
             <div>

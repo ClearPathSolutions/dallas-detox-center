@@ -4,6 +4,7 @@ import { Phone, Mail, MapPin } from "lucide-react";
 import { site, footerNav } from "@/lib/site";
 import { Container } from "@/components/ui/Container";
 import { InstagramIcon, FacebookIcon, LinkedinIcon } from "@/components/ui/SocialIcons";
+import { CorrespondenceDisclaimer } from "@/components/CorrespondenceDisclaimer";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -84,6 +85,12 @@ export function Footer() {
             </div>
           ))}
         </div>
+
+        <CorrespondenceDisclaimer
+          variant="compact"
+          headingLevel={3}
+          className="mt-12 max-w-4xl border-t border-white/10 pt-8"
+        />
 
         <div className="mt-12 flex flex-col items-center justify-between gap-6 border-t border-white/10 pt-8 sm:flex-row">
           <p className="text-xs text-navy-300">
