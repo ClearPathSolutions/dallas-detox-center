@@ -8,7 +8,9 @@ import type { PageContent, PostContent } from "@/lib/content";
  * already carries the brand, set it absolutely; otherwise let the template run.
  */
 const BRAND = "Dallas Detox Center";
-const BRAND_SUFFIX_RE = new RegExp(`\\s*[|\\-–—]\\s*${BRAND}\\s*$`, "i");
+// Also matches the short form " | Dallas Detox", which some Clarion meta_titles
+// already carry, so the length rules can decide the brand (ClickUp 1dfjb8tm5yn).
+const BRAND_SUFFIX_RE = new RegExp(`\\s*[|\\-–—]\\s*Dallas Detox( Center)?\\s*$`, "i");
 
 /** Longest <title> before audit tools (and Google's SERP) start truncating. */
 const MAX_TITLE = 70;
