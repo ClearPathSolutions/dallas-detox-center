@@ -15,10 +15,10 @@
  * The alternative — restoring the parameters into location.search with
  * history.replaceState so the vendor's live read finds them — was rejected for
  * this site. It would stamp gclid onto internal URLs like /fentanyl-detox, and
- * this site runs Microsoft Clarity session replay, GA4 and Google Ads, all of
- * which record the full URL. A stable per-click identifier sitting next to a
- * path that discloses what someone is seeking treatment for is not a trade
- * worth making when sending the fields explicitly costs nothing.
+ * analytics and session-replay tools record the full URL. A stable per-click
+ * identifier sitting next to a path that discloses what someone is seeking
+ * treatment for is not a trade worth making when sending the fields
+ * explicitly costs nothing.
  */
 
 import { latestReferrer, rememberReferrer } from "./latest-referrer";
