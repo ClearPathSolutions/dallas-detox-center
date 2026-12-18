@@ -57,18 +57,16 @@ export const site = {
   /**
    * Measurement tags. These are public identifiers — visible in page source on
    * any site that runs them — so they live here rather than in environment
-   * variables. NEXT_PUBLIC_GTM_ID still overrides, for staging containers.
+   * variables.
    *
    * The Clarion site key used to sit alongside them and no longer does; it is
    * configuration for a server-side relay now, not a tag the page carries.
    *
-   * Adding a tag inside the GTM container is NOT enough on its own: this site
-   * sends a strict Content-Security-Policy, so each new vendor's host has to be
-   * allowed in next.config.ts or the browser blocks it. See ANALYTICS_HOSTS.
+   * This site sends a strict Content-Security-Policy, so each new vendor's host
+   * has to be allowed in next.config.ts or the browser blocks it. See
+   * ANALYTICS_HOSTS.
    */
   analytics: {
-    /** Google Tag Manager container. */
-    gtmId: "GTM-NVL62R97",
     /**
      * CallTrackingMetrics account. Its script performs dynamic number
      * insertion — it rewrites the phone numbers rendered in the DOM to
