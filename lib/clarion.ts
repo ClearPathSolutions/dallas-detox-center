@@ -81,13 +81,27 @@ const OWN_IMAGE = new RegExp(
   "g",
 );
 
+/**
+ * Clarion also writes in-body images as `https://api.clarionlabs.ai/blog-images/<key>`:
+ * this site's path on Clarion's host, which 404s there (Semrush audit, Dec 14).
+ * The key under it is the same one /blog-images/ serves here, so the host is
+ * simply dropped. Applied to the whole body, so src and srcset both get it.
+ */
+const CLARION_SITE_PATH = `${api}${IMAGE_PATH}/`;
+
 export function onSiteImage(src: string): string {
   if (src.startsWith(CLARION_IMAGE)) return `${IMAGE_PATH}/${src.slice(CLARION_IMAGE.length)}`;
+  if (src.startsWith(CLARION_SITE_PATH)) return `${IMAGE_PATH}/${src.slice(CLARION_SITE_PATH.length)}`;
   return src.replace(OWN_IMAGE, "");
 }
 
 function onSiteImages(html: string): string {
-  return html.split(CLARION_IMAGE).join(`${IMAGE_PATH}/`).replace(OWN_IMAGE, "");
+  return html
+    .split(CLARION_IMAGE)
+    .join(`${IMAGE_PATH}/`)
+    .split(CLARION_SITE_PATH)
+    .join(`${IMAGE_PATH}/`)
+    .replace(OWN_IMAGE, "");
 }
 
 /**
