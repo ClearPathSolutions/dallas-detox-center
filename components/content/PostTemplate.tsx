@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowLeft, CalendarDays } from "lucide-react";
 import type { PostContent } from "@/lib/content";
+import { postH1 } from "@/lib/h1-overrides";
 import { Container } from "@/components/ui/Container";
 import { approvedHero } from "@/lib/media";
 import { BlockFlow } from "@/components/content/BlockRenderer";
@@ -50,7 +51,7 @@ export function PostTemplate({
                 </span>
               )}
               <h1 className="mt-4 text-3xl leading-tight text-white sm:text-4xl lg:text-5xl">
-                {post.title}
+                {postH1(post.slug, post.title)}
               </h1>
               <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-navy-300">
                 <span className="inline-flex items-center gap-2">

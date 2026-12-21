@@ -1,5 +1,6 @@
 import { unstable_cache } from "next/cache";
 import { site } from "./site";
+import { fixReferenceLinks } from "./reference-links";
 
 /**
  * Clarion-managed blog posts.
@@ -213,10 +214,11 @@ export function addAnchorIds(html: string): string {
 /**
  * Body HTML as it should reach the page: stripped of anything executable, then
  * pointed at image URLs that resolve from this origin, then given the anchor
- * ids its table of contents and citations link to.
+ * ids its table of contents and citations link to, then given References links
+ * that show their citation instead of a bare URL (see lib/reference-links.ts).
  */
 export function prepareBodyHtml(html: string): string {
-  return addAnchorIds(onSiteImages(resolveImageUrls(sanitiseHtml(html), api)));
+  return fixReferenceLinks(addAnchorIds(onSiteImages(resolveImageUrls(sanitiseHtml(html), api))));
 }
 
 /**
