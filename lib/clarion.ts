@@ -264,12 +264,56 @@ const NOT_FOR_INTERNAL = new Set(["nofollow", "noopener", "noreferrer"]);
  * `knownSlugs` empty means the feed could not be read, in which case blog links
  * are left alone rather than all rewritten to the index.
  */
+const sameUrl = (a: string, b: string) =>
+  a.trim().replace(/\/+$/, "").toLowerCase() === b.trim().replace(/\/+$/, "").toLowerCase();
+
+const decodeAmp = (s: string) => s.replace(/&amp;/g, "&");
+
+/**
+ * Reference lists render each source as `Citation text. - <a>https://…</a>`, so the link
+ * text is the bare URL and the site audit flags it as "Links with no anchor text"
+ * (ClickUp 1dfjb8ttb08). Within one <p> or <li>, a link whose visible text is its own href
+ * takes the citation text before the ` - ` as its text, and the ` - ` is dropped. A leading
+ * `[n]` marker stays outside the link. A reference item (<li id="refN">) with no citation
+ * text gets the site's host name instead. Every other link is left alone; rel and target
+ * are kept.
+ */
+function citationLinkText(html: string): string {
+  const cited =
+    /(<(p|li)\b[^>]*>)((?:(?!<\/?(?:p|li|ul|ol|div|h\d)\b)[\s\S])*?)\s+[-–—]\s+(<a\b[^>]*\shref=("|')([^"']+)\5[^>]*>)\s*([^<]+?)\s*<\/a>/gi;
+  let out = html.replace(
+    cited,
+    (whole: string, open: string, _tag: string, before: string, aOpen: string, _q: string, href: string, text: string) => {
+      if (!sameUrl(decodeAmp(text), decodeAmp(href))) return whole;
+      const lead = before.match(/^\s*(\[\d+\]\s*)/);
+      const marker = lead ? lead[1] : "";
+      const citation = before.slice(marker.length).trim();
+      if (!citation.replace(/<[^>]+>/g, "").trim()) return whole;
+      return `${open}${marker}${aOpen}${citation}</a>`;
+    },
+  );
+  out = out.replace(/<li\b[^>]*\sid=("|')ref\d+\1[^>]*>[\s\S]*?<\/li>/gi, (li: string) =>
+    li.replace(
+      /(<a\b[^>]*\shref=("|')([^"']+)\2[^>]*>)\s*([^<]+?)\s*<\/a>/gi,
+      (a: string, aOpen: string, _q: string, href: string, text: string) => {
+        if (!sameUrl(decodeAmp(text), decodeAmp(href))) return a;
+        try {
+          return `${aOpen}${new URL(decodeAmp(href)).hostname.replace(/^www\./, "")}</a>`;
+        } catch {
+          return a;
+        }
+      },
+    ),
+  );
+  return out;
+}
+
 export function finaliseBodyHtml(
   html: string,
   { slug, title, knownSlugs }: { slug: string; title: string; knownSlugs: ReadonlySet<string> },
 ): string {
   const self = `/blog/${slug}`;
-  const withLinks = html.replace(
+  const withLinks = citationLinkText(html).replace(
     /<a\b([^>]*)>([\s\S]*?)<\/a>/gi,
     (full: string, rawAttrs: string, inner: string) => {
       const hrefMatch = rawAttrs.match(/\shref\s*=\s*(["'])([^"']*)\1/i);

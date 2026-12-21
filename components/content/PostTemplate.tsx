@@ -7,6 +7,7 @@ import { approvedHero } from "@/lib/media";
 import { BlockFlow } from "@/components/content/BlockRenderer";
 import { PostCard, formatDate, type PostCardData } from "@/components/content/PostCard";
 import { CtaBand } from "@/components/sections/CtaBand";
+import { h1For } from "@/lib/h1-overrides";
 
 export function PostTemplate({
   post,
@@ -50,7 +51,7 @@ export function PostTemplate({
                 </span>
               )}
               <h1 className="mt-4 text-3xl leading-tight text-white sm:text-4xl lg:text-5xl">
-                {post.title}
+                {h1For(post.path, post.title)}
               </h1>
               <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-navy-300">
                 <span className="inline-flex items-center gap-2">

@@ -6,6 +6,7 @@ import { ArrowLeft, CalendarDays, ShieldCheck } from "lucide-react";
 import { site } from "@/lib/site";
 import { finaliseBodyHtml, getClarionPost, getClarionPosts } from "@/lib/clarion";
 import { blogPostTitle } from "@/lib/seo";
+import { h1For } from "@/lib/h1-overrides";
 import { Container } from "@/components/ui/Container";
 import { clarionCover } from "@/lib/media";
 import { CtaBand } from "@/components/sections/CtaBand";
@@ -152,7 +153,7 @@ export default async function ClarionPostPage({ params }: { params: Promise<Para
               <ArrowLeft className="h-4 w-4" aria-hidden /> All articles
             </Link>
             <h1 className="mt-5 max-w-3xl text-3xl text-white sm:text-4xl lg:text-5xl">
-              {post.title}
+              {h1For(`/blog/${post.slug}`, post.title)}
             </h1>
             <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-navy-300">
               {date && (
